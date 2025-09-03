@@ -14,6 +14,12 @@ export LIBPYTHON_LOC=$(shell cocotb-config --libpython)
 all: test_strobe test_encoder test_debounce test_pwm test_rgb_mixer 
 
 # if you run rules with NOASSERT=1 it will set PYTHONOPTIMIZE, which turns off assertions in the tests
+test_gate_level:
+	rm -rf sim_build/; mkdir sim_build/
+	iverilog -o sim_build/sim.vvp -s rgb_mixer -s dump -g2012 gl/rgb_mixer.pnl.v test/dump_rgb_mixer.v -I $(PDK_ROOT)/sky130A
+	MODULE=test.test_rgb_mixer vvp -M $$(cocotb-config --prefix)/cocotb/libs -m libcocotbvpi_icarus sim_build/sim.vvp
+	! grep failure results.xml
+	
 test_rgb_mixer:
 	rm -rf sim_build/; mkdir sim_build/
 	iverilog -o sim_build/sim.vvp -s rgb_mixer -s dump -g2012 src/rgb_mixer.v test/dump_rgb_mixer.v src/ src/strobe_gen.v src/encoder.v src/debounce.v src/pwm.v

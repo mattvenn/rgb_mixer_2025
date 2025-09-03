@@ -58,6 +58,8 @@ async def test_pwm(dut, pwm_pin, pwm_value):
     
 @cocotb.test()
 async def test_all(dut):
+    dut.VPWR.value = 1
+    dut.VGND.value = 0
     clock = Clock(dut.clk, 10, units="us")
     encoder0 = Encoder(dut.clk, dut.enc0_a, dut.enc0_b, clocks_per_phase = clocks_per_phase, noise_cycles = clocks_per_phase / 4)
     encoder1 = Encoder(dut.clk, dut.enc1_a, dut.enc1_b, clocks_per_phase = clocks_per_phase, noise_cycles = clocks_per_phase / 4)
