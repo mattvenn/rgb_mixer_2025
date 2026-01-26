@@ -50,10 +50,10 @@ async def test_pwm(dut, pwm_pin, pwm_value):
 
     # assert the PWM is on for the correct length of time
     for i in range(pwm_value):
-        if ASSERT: assert pwm_pin == 1
+        if ASSERT: assert pwm_pin.value == 1
         await ClockCycles(dut.clk, 1)
     for i in range(255 - pwm_value):
-        if ASSERT: assert pwm_pin == 0
+        if ASSERT: assert pwm_pin.value == 0
         await ClockCycles(dut.clk, 1)
     
 @cocotb.test()
@@ -69,9 +69,9 @@ async def test_all(dut):
     await reset(dut)
 
     # pwm should all be low at start
-    assert dut.pwm0_out == 0
-    assert dut.pwm1_out == 0
-    assert dut.pwm2_out == 0
+    assert dut.pwm0_out.value == 0
+    assert dut.pwm1_out.value == 0
+    assert dut.pwm2_out.value == 0
 
     # set encoder to 10
     dut._log.info(f"set to 10")

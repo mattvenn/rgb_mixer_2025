@@ -25,18 +25,16 @@ async def test_pwm(dut):
 
         await reset(dut)
 
+        # with registered outputs, need to wait one clock cycle
+        await RisingEdge(dut.clk)
+
         # wait pwm level clock steps
         for on in range(i):
             await RisingEdge(dut.clk)
 
             # assert high
             if ASSERT:
-                assert(dut.out)
-
-        # with registerd outputs, need to wait one more clock cycle
-        await RisingEdge(dut.clk)
-        if ASSERT:
-            assert(dut.out)
+                assert(dut.out.value)
 
         # now off
         for off in range(255-i):
@@ -44,6 +42,4 @@ async def test_pwm(dut):
 
             # assert low
             if ASSERT:
-                assert(dut.out == 0)
-
-        
+                assert(dut.out.value == 0)
